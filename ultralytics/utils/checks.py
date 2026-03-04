@@ -892,7 +892,7 @@ def check_amp(model):
         from ultralytics import YOLO
 
         amp_weights = USER_CONFIG_DIR / "weights" / "yolo26n.pt"
-        if not amp_weights.exists():
+        if not amp_weights.is_file():
             LOGGER.info(f"{prefix}downloading yolo26n.pt for AMP checks (one-time, not used for training)...")
         assert amp_allclose(YOLO(amp_weights), im)
         LOGGER.info(f"{prefix}checks passed ✅")
